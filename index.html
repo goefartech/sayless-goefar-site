@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>SAYLESS by Goefar</title>
+<meta name="claude:search" content="SAYLESS is a culture-first reaction library: GIFs, memes and short videos for church, comedy, family, music and sports moments. People search by feeling or phrase, save favorites, match a line to a reaction, upload their own media and make captioned memes and GIFs. Dark page with lavender and lime. Similar to a GIPHY-style GIF finder and meme maker.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap"><link rel="stylesheet" href="app.css"></head><body>
+<header><div class="wrap"><div class="top">
+<button class="brand" data-go="social" aria-label="SAYLESS home">SAYLESS<i>.</i><small>by Goefar</small></button>
+<form id="search" role="search"><input id="q" type="search" placeholder="Search a feeling, phrase or moment" aria-label="Search reactions" autocomplete="off"><button class="btn go">Search</button></form>
+<div class="row"><button class="btn saved" data-go="saved">Saved</button><button class="btn go" data-go="vault">Upload</button></div></div>
+<nav id="nav" aria-label="Sections"></nav></div></header>
+<main class="wrap">
+<section id="p-library">
+ <div class="hero" id="hero"><div><h1>NO WORDS<span>NECESSARY.</span></h1><p>Reactions that speak our language. Find the GIF, meme or moment that says exactly what you mean.</p><div class="row"><button class="btn ink" id="heroChurch">Explore church culture</button><button class="btn bare" data-go="cues">Try Culture Cues</button></div></div>
+ <div class="tiles"><figure class="t1"><img src="media/side-eye.jpg" alt="Woman giving a side-eye"><figcaption>The side eye</figcaption></figure><figure class="t2"><img src="media/praise-break.jpg" alt="Pastor praising with a raised hand"><figcaption>Won't He do it!</figcaption></figure><figure class="t3"><img src="media/big-laugh.jpg" alt="Man laughing hard"><figcaption>I'm weak</figcaption></figure><div class="dot" aria-hidden="true">S.</div></div></div>
+ <div class="strip" id="strip"><div><h3>Got a moment in mind?</h3><p class="muted">Track what the culture is saying, or add your own reactions.</p></div><div class="row"><button class="btn" data-go="vault">Grow the library</button><button class="btn lime" data-go="radar">Catch the wave</button></div></div>
+ <div id="vibeBox"><div class="head"><div><h2>Find your vibe</h2></div></div><div id="vibes"></div></div>
+ <div id="lib"><div class="head"><div><h2 id="libTitle"></h2><p class="muted" id="libSub"></p></div><label class="f">Sort <select id="sort"><option value="">Featured</option><option value="az">A–Z</option><option value="new">Newest uploads</option></select></label></div><div class="chips" id="moods"></div><p class="count" id="count" aria-live="polite"></p><div class="grid" id="grid"></div></div>
+</section>
+<section id="p-vault" hidden>
+ <div class="title"><h1>Build your collection</h1><p>Add your own photos, GIFs and videos, or make something new in the studio. Everything you save shows up in search and Culture Cues.</p></div>
+ <p class="empty" id="offline" hidden></p>
+ <div class="two" id="tools"><form class="panel" id="upForm"><h2>Upload in bulk</h2><div class="drop" id="drop"><strong>Drop files or tap to choose</strong><span class="muted">JPG, PNG, GIF, WebP or MP4, up to 30 MB each</span><input type="file" id="files" multiple accept="image/jpeg,image/png,image/gif,image/webp,video/mp4" aria-label="Choose media files"></div>
+ <label class="f">Collection <select id="upCol"></select></label><label class="f">Extra search words, separated by commas <input id="upTags" maxlength="300" placeholder="side eye, choir rehearsal"></label>
+ <label class="check"><input type="checkbox" id="upPrivate" checked>Keep private to me. Untick to show these to anyone you share this page with.</label>
+ <button class="btn go" id="upBtn">Add to vault</button><div class="log" id="upLog" role="status"></div></form>
+ <form class="panel" id="studio"><h2>Meme and GIF studio</h2><div class="stage" id="stage"><p>Choose a photo for a meme, or a video for a GIF</p></div><label class="f">Photo or MP4 <span class="drop"><strong id="stName">Choose a file</strong><input type="file" id="stFile" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime" aria-label="Choose a photo or video"></span></label>
+ <label class="f">Caption <input id="stCap" maxlength="90" placeholder="When the choir hits the third key change"></label><div class="two" id="stTimes" hidden><label class="f">Start (seconds) <input id="stStart" type="number" min="0" step="0.1" value="0"></label><label class="f">Length (max 4) <input id="stLen" type="number" min="0.5" max="4" step="0.5" value="2"></label></div>
+ <div class="row"><button class="btn go" id="stMake">Create</button><button class="btn" type="button" id="stSave" hidden>Save to vault</button><button class="btn" type="button" id="stDown" hidden>Download</button></div><p class="muted" id="stMsg" role="status"></p></form></div>
+ <div><div class="head"><div><h2>CultureVault</h2><p class="muted" id="vaultInfo"></p></div></div><div class="grid" id="vaultGrid"></div></div>
+</section>
+<section id="p-cues" hidden>
+ <div class="title"><h1>Find the reaction behind the words</h1><p>Type a line, a situation or a piece of a transcript and see which reactions fit.</p></div>
+ <div class="two"><form class="panel" id="cueForm"><label class="f">What was said? <textarea id="cue" maxlength="1500" placeholder="When the pastor says he is closing but starts another sermon"></textarea></label><label class="f">Tone or context (optional) <input id="cueCtx" maxlength="300" placeholder="Playful, church"></label><label class="f">Collection <select id="cueCol"></select></label><button class="btn go">Find matching reactions</button><div class="chips" id="cueEx"></div><p class="muted">Matches come from titles, phrases and tags, not AI.</p></form><div class="panel"><h2>Best fits</h2><div class="log" id="cueOut" aria-live="polite"></div></div></div>
+</section>
+<section id="p-radar" hidden>
+ <div class="wave"><div><h1>FEEL THE WAVE.</h1><p>Check what people are talking about, save the moments that matter and find the reaction to match.</p><a class="btn lime" href="https://trends.google.com/trending?geo=US" target="_blank" rel="noopener">Open Google Trends</a></div><div class="radar" aria-hidden="true"><b>S.</b></div></div>
+ <div class="two"><div class="panel"><h2>Where to look</h2><div class="src" id="srcs"></div><h3>Cue starters</h3><div class="chips" id="starters"></div></div>
+ <div class="panel"><h2>Culture watchlist</h2><form id="watchForm" style="display:grid;gap:14px"><label class="f">Phrase or moment <input id="wTitle" maxlength="150" required placeholder="When the pastor says one more thing"></label><label class="f">Link (optional) <input id="wUrl" type="url" placeholder="https://"></label><label class="f">Notes <input id="wNote" maxlength="300" placeholder="Views, date, who is using it"></label><button class="btn go">Add to watchlist</button></form><div class="log" id="watch"></div></div></div>
+</section>
+<section id="p-archive" hidden>
+ <div class="title"><h1>Culture, preserved</h1><p>Historic photographs from the Library of Congress. These are for reference: copyright status is listed, but privacy and publicity rights still need review before commercial use.</p></div>
+ <div><div class="head"><p class="muted" id="archInfo"></p><label class="f">Collection <select id="archCol"><option value="">All</option><option>Music heritage</option><option>Church heritage</option></select></label></div><div class="grid arch" id="archGrid"></div></div>
+</section>
+</main>
+<footer class="wrap"><strong>SAYLESS<i>.</i></strong><span>Starter reactions are AI-generated fictional portraits, not real people.</span></footer>
+<dialog id="dlg" aria-labelledby="dTitle"><button id="close" aria-label="Close">×</button><div class="sheet"><div class="media" id="dMedia"></div><div class="info" id="dInfo"></div></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
